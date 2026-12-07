@@ -106,3 +106,45 @@ body { color: var(--fg); font-family: var(--sans); letter-spacing: -0.02em; -web
 .hf-plate.round { object-fit: cover; border-radius: 50%; }
 video.hf-plate { background: transparent; }
 .shape-tv .hf-eyebrow { font-size: 28px; letter-spacing: .06em; }
+
+/* ── v3 "daylight" (Dec 7 2026, design-v3): the reception TV's look by day. Only <html class="day"> takes it, and only
+   hf/<id>/day.html carries that class (made from index.html by scripts/hf-daylight.mjs, never by hand): cream ground,
+   forest ink, Castoro with one green word, a sentence-case over-line, white cards and lit sage stages in place of
+   dark glass, the forest pill. index.html and every social shape are untouched by anything below.
+   Live on the TV (?live → .tv-live) the page is see-through and draws no shade: the TV's daylight ground shows
+   under it. On its own (a review frame, a render) the page draws the same ground itself.
+   The TV keeps its logo and clock above y 118 and its range line below y 1022: nothing here enters either band. */
+html.day {
+  --night-950: #FFFCF7; --night-900: #F7F6EE; --leaf-300: #1A500F; --leaf-200: #2C4E25; --cream: #10200D;
+  --fg: #3F4A3C; --fg-muted: #5D665A; --forest-700: #2C4E25; --dot-off: #B9C4B2;
+  --day-green: #2C4E25; --day-deep: #1C3118; --day-mint: #A4C29D; --day-hair: rgba(28, 49, 24, .14); --day-hair2: rgba(28, 49, 24, .26);
+  --day-card: 0 0 0 1.5px rgba(28, 49, 24, .10), 0 36px 56px -42px rgba(20, 32, 18, .55);
+  --day-stage: radial-gradient(90% 78% at 50% 0%, rgba(255, 252, 247, .95), rgba(255, 252, 247, 0) 72%), linear-gradient(180deg, #F4F4EA, #E6ECDD);
+  --day-stage-edge: inset 0 0 0 1.5px rgba(28, 49, 24, .08), 0 44px 60px -50px rgba(20, 32, 18, .5);
+}
+html.day, html.day body { background: #FFFCF7; }
+html.day .hf-root, html.day .hf-root.hf-full { background: linear-gradient(180deg, #FFFCF7 0%, #F7F6EE 42%, #ECF0E4 100%); }
+html.day.tv-live, html.day.tv-live body { background: transparent; }
+html.day.tv-live .hf-root, html.day.tv-live .hf-root.hf-full { background: none; }
+html.day .hf-grain { display: none; }
+
+/* type: the over-line in sentence case, nothing a patient must read under 28 px, source lines at 24 */
+html.day .hf-eyebrow { font: 600 32px/1.2 var(--sans); letter-spacing: -.012em; text-transform: none; color: var(--day-green); }
+html.day .hf-h { margin-top: 18px; letter-spacing: -.042em; }
+html.day .hf-num { font-weight: 500; }
+html.day .hf-count { font: 600 28px/1 var(--sans); letter-spacing: -.01em; }
+html.day .hf-foot { bottom: 64px; font: 400 24px/1.36 var(--sans); letter-spacing: -.01em; }
+
+/* the one action: the forest pill, and what to ask about beside it */
+html.day .hf-cta { flex-direction: row; align-items: center; gap: 30px; }
+html.day .hf-pill { height: 84px; padding: 0 44px; gap: 18px; border-radius: 9999px; background: var(--day-deep); color: #FFFCF7; font: 500 32px/1 var(--sans); box-shadow: 0 20px 30px -22px rgba(20, 32, 18, .7); }
+html.day .hf-pill svg { width: 34px; height: 34px; stroke: var(--day-mint); }
+html.day .hf-cta-sub { padding-left: 0; max-width: 420px; font: 500 30px/1.25 var(--sans); letter-spacing: -.015em; color: var(--fg); text-wrap: balance; }
+
+/* a pane is drawn by the page now (the TV no longer mirrors glass under it): a white card, or with .stage a lit sage stage */
+html.day .hf-pane, html.day.tv-live .hf-pane { border-radius: 36px; background: #FFFFFF; box-shadow: var(--day-card); }
+html.day .hf-pane.stage, html.day.tv-live .hf-pane.stage { border-radius: 44px; background: var(--day-stage); box-shadow: var(--day-stage-edge); }
+/* engraving plates are cream ink on nothing: by day the same line in forest ink (kit.js draws the filter into the page).
+   Micrograph fields and the Ontario photographs (.round) keep their own colour. */
+html.day .hf-plate:not(.round) { filter: url(#hf-ink); }
+html.day .hf-plate.round { box-shadow: 0 0 0 1.5px rgba(28, 49, 24, .12), 0 30px 46px -32px rgba(20, 32, 18, .55); }

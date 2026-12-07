@@ -1,29 +1,33 @@
 <!doctype html>
-<html lang="en" class="forest-night">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Optimal · Reception TV</title>
   <link rel="icon" href="media/favicon.png">
-  <script type="module" crossorigin src="./assets/tv-CtbmF0om.js"></script>
+  <script type="module" crossorigin src="./assets/tv-Cg4xBwNc.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/optimal-logo-BEcy5AzM.js">
   <link rel="modulepreload" crossorigin href="./assets/types-Z0Hq0B_Q.js">
-  <link rel="modulepreload" crossorigin href="./assets/typo-B5_foqzO.js">
+  <link rel="modulepreload" crossorigin href="./assets/typo-DmwPdy_o.js">
   <link rel="stylesheet" crossorigin href="./assets/optimal-logo-CWjZz7vM.css">
-  <link rel="stylesheet" crossorigin href="./assets/tv-D5FPzN9W.css">
-  <link rel="stylesheet" crossorigin href="./assets/forest-night-_DHs87TC.css">
+  <link rel="stylesheet" crossorigin href="./assets/tv-6y0lkSeI.css">
 </head>
 <body>
   <div id="stage">
-    <optimal-film id="film" src="media/film/forest-satin.mp4" poster="media/film/forest-satin.webp" reeds="7" strength="0.7"></optimal-film>
+    <!-- Design v3, "in daylight" (Dec 7): one cream ground with slow light on it, under every scene. -->
+    <div id="ground" aria-hidden="true"><i class="g-sun"></i><i class="g-sage"></i></div>
     <div id="under" aria-hidden="true"></div>
     <div id="layers"></div>
-    <div id="prog" aria-hidden="true"></div>
-    <div id="bug"><optimal-logo variant="inline" theme="dark" play="manual"></optimal-logo><span data-clock></span></div>
-    <div id="note" role="status"><i></i><span></span></div>
+    <!-- The furniture: the wordmark top-left, the time and today's hours top-right, the range line along the foot. -->
+    <div id="top">
+      <div class="tp-logo"><optimal-logo variant="inline" theme="light" play="manual"></optimal-logo></div>
+      <div class="tp-clock"><b data-clock></b><span data-hours></span></div>
+    </div>
+    <div id="range" aria-hidden="true"></div>
+    <div id="note" role="status"><small>A note from the desk</small><span></span></div>
     <div id="review-tag">Waiting for Peter’s approval</div>
-    <div id="paused-tag" class="capsule">Paused</div>
+    <div id="paused-tag">Paused</div>
     <div id="offair" role="status">
       <img class="oa-bg" src="media/art/closed-bay-night.jpg" alt="">
       <div class="oa">
@@ -32,6 +36,8 @@
         <p class="oa-sub">The TV rests while the clinic is closed and comes back on by itself 15&nbsp;minutes before opening. To play it now, press <b>Play anyway</b> on the remote.</p>
       </div>
     </div>
+    <!-- Forest ink for the cream-ink engraving plates (hf/kit/plates): constant colour, the plate's own alpha. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.192  0 0 0 0 0.094  0 0 0 1 0"/></filter><filter id="ink-soft" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.192  0 0 0 0 0.094  0 0 0 1.9 -0.2"/></filter></svg>
   </div>
 </body>
 </html>

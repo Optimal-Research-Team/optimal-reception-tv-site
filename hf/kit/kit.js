@@ -9,6 +9,11 @@
   // Live on the reception TV (the TV loads index.html?live): the page goes see-through over the TV's film ground.
   var LIVE = /[?&]live\b/.test(location.search);
   if (LIVE) document.documentElement.classList.add('tv-live');
+  // Daylight (design v3): only hf/<id>/day.html carries <html class="day"> (scripts/hf-daylight.mjs). Engraving plates
+  // are cream ink on nothing, so by day they are redrawn in forest ink: one filter that sets every pixel to #1C3118
+  // and keeps its alpha (kit.css applies it to plates that aren't round fields or photographs).
+  var DAY = document.documentElement.classList.contains('day');
+  if (DAY && document.body) document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="hf-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1098  0 0 0 0 0.1922  0 0 0 0 0.0941  0 0 0 1 0"/></filter></svg>');
 
   // Declared defaults from <html data-composition-variables>, overlaid by the runtime's values when it has them
   // (render --variables / per-row batch), so a composition also plays correctly in a bare iframe.
@@ -121,7 +126,7 @@
     });
   }
 
-  window.HF = { shape: shape, vars: vars, register: register, logo: logo, reveal: reveal, rise: rise, beat: beat, pane: pane, plate: plate, hold: hold, strip: strip, smart: smart, hang: hang, EASE: EASE,
+  window.HF = { shape: shape, day: DAY, vars: vars, register: register, logo: logo, reveal: reveal, rise: rise, beat: beat, pane: pane, plate: plate, hold: hold, strip: strip, smart: smart, hang: hang, EASE: EASE,
     /** Pixel value per shape: HF.px({ tv: 120, reel: 90, post: 90 }). */
     px: function (m) { return m[shape] != null ? m[shape] : m.tv; } };
   logo();
