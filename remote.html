@@ -7,105 +7,100 @@
   <meta name="theme-color" content="#FFFCF7">
   <title>Optimal · TV remote</title>
   <link rel="icon" href="media/favicon.png">
-  <script type="module" crossorigin src="./assets/remote-vbc0_c-l.js"></script>
+  <script type="module" crossorigin src="./assets/remote-B85C94DH.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/optimal-logo-BEcy5AzM.js">
-  <link rel="modulepreload" crossorigin href="./assets/types-Z0Hq0B_Q.js">
-  <link rel="modulepreload" crossorigin href="./assets/typo-CbGZnRhO.js">
+  <link rel="modulepreload" crossorigin href="./assets/types-CC1cQhHV.js">
+  <link rel="modulepreload" crossorigin href="./assets/typo-DYH7fyNL.js">
   <link rel="modulepreload" crossorigin href="./assets/opentv-QtG4Ihod.js">
   <link rel="stylesheet" crossorigin href="./assets/optimal-logo-CWjZz7vM.css">
-  <link rel="stylesheet" crossorigin href="./assets/remote-D96xDFtf.css">
+  <link rel="stylesheet" crossorigin href="./assets/remote-C5k3gF6Z.css">
 </head>
 <body>
   <main class="r">
     <header class="r-top">
       <optimal-logo variant="inline" theme="light" play="manual"></optimal-logo>
-      <span class="r-title"><span>Clinic TV · <span id="roomName">Reception room</span></span><small id="hours"></small></span>
-      <span class="status" id="status" data-s="wait"><i></i><b>Looking for the TV…</b></span>
+      <span class="r-where"><b><span id="roomName">Reception</span> TV</b><small id="hours"></small></span>
+      <span class="status" id="status" data-s="wait" role="status"><i></i><b>Looking for the TV…</b></span>
     </header>
 
-    <div class="r-left">
-    <div class="connect" id="connect" hidden>
-      <button class="btn primary" id="bOpenTv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Open the TV screen</span></button>
-      <p id="connectNote">Opens the TV picture on the waiting-room screen. Then click it once for full screen.</p>
-    </div>
+    <div class="r-main">
+      <div class="r-side">
+        <div class="notice" id="connect" hidden>
+          <p id="connectNote">Opens the TV picture on the waiting-room screen. Then click it once for full screen.</p>
+          <button class="pill primary" id="bOpenTv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Open the TV screen</span></button>
+        </div>
+        <div class="notice" id="airCard" hidden>
+          <p id="airText">&nbsp;</p>
+          <button class="pill primary" id="bAir" type="button"><span>Play anyway</span></button>
+        </div>
 
-    <div class="connect air" id="airCard" hidden>
-      <p id="airText">&nbsp;</p>
-      <button class="btn primary" id="bAir" type="button"><span>Play anyway</span></button>
-    </div>
+        <section class="now" aria-labelledby="nowLbl">
+          <p class="over" id="nowLbl">On the TV now</p>
+          <div class="now-photo">
+            <img id="nowThumb" alt="">
+            <div class="now-glass mkg"><p class="now-topic" id="nowTopic">&nbsp;</p><h1 id="nowTitle">&nbsp;</h1></div>
+          </div>
+          <div class="now-prog"><div class="rule"><i id="nowBar"></i></div><p class="time"><span id="nowT">0:00</span><span id="nowLen">0:00</span></p></div>
+          <div class="transport">
+            <button class="pill primary" id="bPause" type="button"><svg viewBox="0 0 24 24" id="icoPause" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span></button>
+            <button class="pill" id="bSkip" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.6v12.8a.7.7 0 0 0 1.07.6l9.6-6.4a.7.7 0 0 0 0-1.2L6.07 5a.7.7 0 0 0-1.07.6Z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg><span>Skip</span></button>
+            <button class="pill" id="bCalm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9c3-2.6 6-2.6 9 0s6 2.6 9 0M3 15c3-2.6 6-2.6 9 0s6 2.6 9 0"/></svg><span>Calm</span></button>
+          </div>
+          <p class="hint">Calm keeps the TV on quiet footage only, for a hard conversation at the desk.<span class="keys"> Keys: Space pauses, → skips, C for calm.</span></p>
+          <div class="note-live" id="noteLive" hidden><i></i><p><b>Desk note on the TV</b><span id="noteLiveText"></span></p><button type="button" class="pill small" id="bNoteLiveClear">Clear</button></div>
+        </section>
 
-    <section class="now" aria-label="Now playing">
-      <div class="now-thumb"><img id="nowThumb" alt=""></div>
-      <div class="now-meta">
-        <p class="ch" id="nowCh">&nbsp;</p>
-        <h1 id="nowTitle">&nbsp;</h1>
-        <div class="bar"><i id="nowBar"></i></div>
-        <p class="time"><span id="nowT">0:00</span><span id="nowLen">0:00</span></p>
+        <section class="next" aria-labelledby="nextLbl"><p class="over" id="nextLbl">Up next</p><ol id="next"></ol></section>
+
+        <section class="room" aria-labelledby="roomLbl">
+          <p class="over" id="roomLbl">This TV is in</p>
+          <div class="seg" id="roomRow" role="radiogroup" aria-labelledby="roomLbl"></div>
+          <p class="hint" id="roomLine">&nbsp;</p>
+        </section>
+
+        <section class="note" aria-labelledby="noteLbl">
+          <p class="over" id="noteLbl">Desk note</p>
+          <p class="hint">Shows along the bottom of the TV, then goes by itself. Never names a patient.</p>
+          <div class="presets" id="presets">
+            <button type="button" data-note="We’re running about 10 minutes behind. Thanks for your patience."><b>Running late</b><span>We’re running about 10 minutes behind. Thanks for your patience.</span></button>
+            <button type="button" data-note="Please check in at the front desk when you arrive."><b>Check in</b><span>Please check in at the front desk when you arrive.</span></button>
+            <button type="button" data-note="Your Nurse Practitioner will be with you shortly."><b>With you shortly</b><span>Your Nurse Practitioner will be with you shortly.</span></button>
+          </div>
+          <label class="field"><span class="sr">Your own note</span><textarea id="noteText" rows="2" maxlength="90" placeholder="Or type your own…">We’re running about 10 minutes behind. Thanks for your patience.</textarea><small id="npCount"></small></label>
+          <div class="row">
+            <button class="pill primary" type="button" id="bNote20">Show for 20 s</button>
+            <button class="pill" type="button" id="bNote60">Show for 1 min</button>
+            <button class="pill quiet" type="button" id="bNoteClear">Clear</button>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <div class="ctrls">
-      <button class="btn primary" id="bPause" type="button"><svg viewBox="0 0 24 24" id="icoPause" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span></button>
-      <button class="btn" id="bSkip" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5.6v12.8a.7.7 0 0 0 1.07.6l9.6-6.4a.7.7 0 0 0 0-1.2L6.07 5a.7.7 0 0 0-1.07.6Z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg><span>Skip</span></button>
-      <button class="btn" id="bCalm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9c3-2.6 6-2.6 9 0s6 2.6 9 0M3 15c3-2.6 6-2.6 9 0s6 2.6 9 0"/></svg><span>Calm</span></button>
-    </div>
-    <p class="hint">Calm keeps the TV on quiet footage only, for example during a hard conversation at the desk. <span class="keys">Keys: <kbd>Space</kbd> pause <kbd>→</kbd> skip <kbd>C</kbd> calm</span></p>
+      <div class="r-lib">
+        <section class="lib" aria-labelledby="libH">
+          <div class="lib-h">
+            <h2 id="libH">Play now</h2>
+            <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="q" placeholder="Find a slide" aria-label="Find a slide" autocomplete="off"></label>
+          </div>
+          <p class="hint" id="libLine">Tap a slide to put it on the TV straight away. The TV carries on from there.</p>
+          <div id="lib"></div>
+        </section>
 
-    <div class="rooms" role="group" aria-labelledby="roomLbl">
-      <p class="rooms-lbl" id="roomLbl">Room</p>
-      <div class="rooms-row" id="roomRow"></div>
-      <p class="hint" id="roomLine">&nbsp;</p>
-    </div>
-
-    <div class="note-live" id="noteLive" hidden><i></i><p><b>On the TV now</b><span id="noteLiveText"></span></p><button type="button" class="chip" id="bNoteLiveClear">Clear</button></div>
-
-    <section class="next" aria-label="Up next"><h2>Up next</h2><ol id="next"></ol></section>
-    </div>
-
-    <div class="r-right">
-    <nav class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="play">Play now</button>
-      <button role="tab" aria-selected="false" data-tab="note">Desk note</button>
-      <button role="tab" aria-selected="false" data-tab="peter">For Peter <em id="pendCount"></em></button>
-      <button role="tab" aria-selected="false" data-tab="log">Log</button>
-    </nav>
-
-    <section class="panel" id="p-play">
-      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="q" placeholder="Find an item" aria-label="Find an item" autocomplete="off"></label>
-      <div class="chips" id="chFilter"></div>
-      <ul class="items" id="items"></ul>
-    </section>
-
-    <section class="panel" id="p-note" hidden>
-      <label for="noteText" class="lbl">Shows at the bottom of the TV, then disappears on its own. Never names a patient.</label>
-      <textarea id="noteText" rows="3" maxlength="90">We’re running about 10 minutes behind. Thanks for your patience.</textarea>
-      <div class="np" aria-hidden="true"><span class="np-lbl">On the TV</span><div class="np-pill"><i></i><span id="npText"></span></div><small id="npCount"></small></div>
-      <div class="chips">
-        <button type="button" class="chip" data-note="We’re running about 10 minutes behind. Thanks for your patience.">Running late</button>
-        <button type="button" class="chip" data-note="Please check in at the front desk when you arrive.">Check in</button>
-        <button type="button" class="chip" data-note="Your Nurse Practitioner will be with you shortly.">With you shortly</button>
+        <details class="more" id="peterBox">
+          <summary>For Peter <span id="pendCount"></span></summary>
+          <p class="hint">Slides air only after Peter approves them. Each one lists what to check first.</p>
+          <div class="pin"><label for="pin">Peter’s PIN</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"></div>
+          <p class="warn" id="pinNote" hidden></p>
+          <ul class="approvals" id="approvals"></ul>
+        </details>
+        <details class="more">
+          <summary>What aired</summary>
+          <p class="hint" id="logLbl">Newest first. The clinic server keeps the full log for the analytics dashboard.</p>
+          <ol class="log" id="log"></ol>
+        </details>
       </div>
-      <div class="row">
-        <button class="btn primary" type="button" id="bNote20">Show for 20 s</button>
-        <button class="btn" type="button" id="bNote60">Show for 1 min</button>
-        <button class="btn" type="button" id="bNoteClear">Clear</button>
-      </div>
-    </section>
-
-    <section class="panel" id="p-peter" hidden>
-      <p class="lbl">Cards and figures air only after Peter approves them. Each one lists what to check first.</p>
-      <div class="pin"><label for="pin">Peter's PIN</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"></div>
-      <p class="warn" id="pinNote" hidden></p>
-      <ul class="approvals" id="approvals"></ul>
-    </section>
-
-    <section class="panel" id="p-log" hidden>
-      <p class="lbl">What aired, newest first. The clinic server keeps the full log for the analytics dashboard.</p>
-      <ol class="log" id="log"></ol>
-    </section>
     </div>
 
-    <footer class="r-foot">Optimal Health · Barrie. This page controls the reception TV over the clinic network only.</footer>
+    <footer class="r-foot"><img class="meadow" src="media/membership/meadow-engraved-1400.webp" alt=""><p>Optimal Health · Barrie. This page controls the reception TV over the clinic network only.</p></footer>
   </main>
 </body>
 </html>
