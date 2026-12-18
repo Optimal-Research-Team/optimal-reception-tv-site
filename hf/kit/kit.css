@@ -135,14 +135,14 @@ html.day .hf-grain { display: none; }
 html.day .hf-eyebrow { font: 600 32px/1.2 var(--sans); letter-spacing: -.012em; text-transform: none; color: var(--day-green); }
 html.day .hf-h { margin-top: 18px; letter-spacing: -.042em; }
 html.day .hf-num { font-weight: 500; }
-html.day .hf-count { font: 600 28px/1 var(--sans); letter-spacing: -.01em; }
-html.day .hf-foot { bottom: 64px; font: 400 24px/1.36 var(--sans); letter-spacing: -.01em; }
+html.day .hf-count { font: 600 32px/1 var(--sans); letter-spacing: -.01em; }
+html.day .hf-foot { bottom: 64px; font: 400 30px/1.32 var(--sans); letter-spacing: -.01em; }
 
 /* the one action: the forest pill, and what to ask about beside it */
 html.day .hf-cta { flex-direction: row; align-items: center; gap: 30px; }
 html.day .hf-pill { height: 84px; padding: 0 44px; gap: 18px; border-radius: 9999px; background: var(--day-green); color: #FFFFFF; font: 500 32px/1 var(--sans); box-shadow: none; }
 html.day .hf-pill svg { width: 34px; height: 34px; stroke: var(--day-mint); }
-html.day .hf-cta-sub { padding-left: 0; max-width: 420px; font: 500 30px/1.25 var(--sans); letter-spacing: -.015em; color: var(--fg); text-wrap: balance; }
+html.day .hf-cta-sub { padding-left: 0; max-width: 480px; font: 500 34px/1.25 var(--sans); letter-spacing: -.015em; color: var(--fg); text-wrap: balance; }
 
 /* a pane is drawn by the page now (the TV no longer mirrors glass under it): a white card, or with .stage a lit sage stage */
 html.day .hf-pane, html.day.tv-live .hf-pane { border-radius: 28px; background: #FFFFFF; box-shadow: var(--day-card); }
