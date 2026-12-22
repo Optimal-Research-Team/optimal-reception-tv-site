@@ -1,0 +1,15 @@
+/* The track: white line paint on red clay, for the pieces in public/hf/clay-*. They play exactly as written (item props.asIs):
+   no daylight variant is made from them. The same material as the TV's own clay slides (src/tv/wide.css .paint). */
+.cl { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #A9462B; color: #FFFCF5; font-family: var(--sans); }
+.cl-bg { position: absolute; inset: 0; background: url(clay.webp) 0 0/1920px 1080px; }
+.paint { position: absolute; background: #FFFCF5; -webkit-mask: url(paint.webp) 0 0/1920px 400px; mask: url(paint.webp) 0 0/1920px 400px; }
+.cl-eb { position: absolute; left: 120px; top: 116px; margin: 0; font: 600 34px/1.2 var(--sans); letter-spacing: -.014em; }
+.cl-t { position: absolute; left: 119px; top: 160px; margin: 0; font: 400 60px/1.1 var(--display); letter-spacing: -.036em; white-space: nowrap; }
+.cl-say { position: absolute; left: 118px; top: 246px; width: 1690px; margin: 0; font: 400 96px/1 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+.cl-sub { position: absolute; left: 120px; margin: 0; font: 400 44px/1.25 var(--sans); letter-spacing: -.022em; }
+.cl-foot { position: absolute; left: 120px; bottom: 44px; width: 1680px; margin: 0; font: 400 30px/1.32 var(--sans); letter-spacing: -.012em; text-wrap: pretty; }
+.cl-n { position: absolute; margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.cl-l { position: absolute; margin: 0; font: 600 34px/1 var(--sans); letter-spacing: -.018em; white-space: nowrap; }
+.cl-dot { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #EDB940; box-shadow: 0 0 0 6px #1C3118; }
+.ink { color: #10200D; }
+.nw { white-space: nowrap; }

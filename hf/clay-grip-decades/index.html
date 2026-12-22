@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Grip targets, decade by decade</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/clay.css">
+<script src="../vendor/gsap.min.js"></script>
+<script src="../kit/lockup.js"></script>
+</head>
+<body>
+<div id="root" class="hf-root shape-tv" data-composition-id="clay-grip-decades" data-start="0" data-width="1920" data-height="1080" data-duration="27"><div class="cl">
+  <div class="cl-bg"></div>
+  <p class="cl-eb" id="eb">Strength · Grip by decade</p>
+  <h2 class="cl-t" id="hl">Grip targets, decade by decade</h2>
+  <div id="says"></div>
+  <div id="track"></div>
+  <p class="cl-foot" id="foot">Targets: about the 75th percentile for age and sex in British data (Dodds 2014). Low: EWGSOP2 cut-offs (Cruz-Jentoft 2019). From the Optimal Longevity Protocol, v1.0, §1.3. Educational, not medical advice.</p>
+</div></div>
+<script src="../kit/kit.js"></script>
+<script>
+  // Longevity Protocol §1.3, every value as printed, the words of hf-grip-decades. One lane per decade; women and men on one kg scale.
+  const DECADES = ['30s', '40s', '50s', '60s', '70s'];
+  const PANELS = [{ name: 'Women', target: [35, 31, 29, 27, 24], low: 16, x: 286 }, { name: 'Men', target: [55, 50, 47, 43, 38], low: 27, x: 932 }];
+  const N = (v) => `<span class="nw">${v} kg</span>`;
+  const BEATS = [`Women’s targets ease from ${N(35)} in the 30s to ${N(24)} in the 70s.`, `Men’s targets ease from ${N(55)} in the 30s to ${N(38)} in the 70s.`,
+    `The low cut-off never moves: under ${N(16)} for women, ${N(27)} for men.`, 'Targets are ambitious: roughly the top quarter for your age and sex.', 'We measure grip in clinic and track it quarterly.'];
+  const ENDSUB = 'Best of either hand, on a hand dynamometer.';
+  const T0 = 2.6, STEP = 4.6, at = (k) => T0 + STEP * k, $ = (id) => document.getElementById(id), KG = 15.6, TOP = 544, LANE = 78, H = 50;
+  const track = $('track'), add = (h) => { track.insertAdjacentHTML('beforeend', h); return track.lastElementChild; };
+  $('says').innerHTML = BEATS.map((b, k) => `<div class="say"><p class="cl-say" style="font-size:88px;top:242px">${b}</p>${k === 4 ? `<p class="cl-sub" style="top:346px">${ENDSUB}</p>` : ''}</div>`).join('');
+  const lines = Array.from({ length: 6 }, (_, i) => add(`<i class="paint" style="left:0;top:${TOP + i * LANE - 3}px;width:1920px;height:6px"></i>`));
+  const decs = DECADES.map((d, i) => add(`<p class="cl-n" style="left:120px;top:${TOP + i * LANE + 11}px;font-size:58px">${d}</p>`));
+  const parts = PANELS.map((P) => ({ P,
+    start: add(`<i class="paint" style="left:${P.x - 24}px;top:${TOP}px;width:16px;height:${LANE * 5}px"></i>`),
+    head: add(`<p class="cl-l" style="left:${P.x}px;top:${TOP - 92}px;font-size:36px">${P.name} <span style="font-weight:400">target grip, kg</span></p>`),
+    rows: P.target.map((v, i) => { const y = TOP + i * LANE + (LANE - H) / 2; return {
+      low: add(`<i class="paint" style="left:${P.x}px;top:${y}px;width:${P.low * KG}px;height:${H}px"></i>`),
+      up: add(`<i class="paint" style="left:${P.x + P.low * KG}px;top:${y}px;width:${(v - P.low) * KG}px;height:${H}px"></i>`),
+      num: add(`<p class="cl-n ink" style="right:${1920 - P.x - v * KG + 14}px;top:${y + 1}px;font-size:46px;line-height:50px">${v}</p>`) }; }),
+    line: add(`<i style="position:absolute;left:${P.x + P.low * KG - 5}px;top:${TOP - 40}px;width:9px;height:${LANE * 5 + 40}px;background:#1C3118"></i>`),
+    lab: add(`<p class="cl-l" style="left:${P.x + P.low * KG + 18}px;top:${TOP - 44}px;font-size:32px">Low <span style="font-weight:400">&lt; ${P.low} kg</span></p>`) }));
+
+  const tl = gsap.timeline({ paused: true }), says = document.querySelectorAll('.say');
+  HF.rise(tl, $('eb'), 0.15); HF.reveal(tl, $('hl'), 0.3); HF.rise(tl, $('foot'), 1.2);
+  lines.forEach((l, i) => tl.fromTo(l, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1.5, ease: 'power3.inOut' }, 0.3 + i * 0.09));
+  tl.fromTo(decs, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.09 }, 1.5);
+  BEATS.forEach((_, k) => HF.beat(tl, says[k], at(k), k < 4 ? at(k + 1) - 0.45 : null));
+  parts.forEach((p, pi) => {
+    const t0 = at(pi) + 0.4;
+    tl.fromTo(p.start, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.8, ease: 'power3.inOut' }, 1.3 + pi * 0.2);
+    tl.fromTo(p.head, { opacity: 0 }, { opacity: 1, duration: 0.7 }, 1.7 + pi * 0.2);
+    // each decade's stripe is painted in one pull, from its start line to its target
+    p.P.target.forEach((v, i) => {
+      const t = t0 + i * 0.24, d = 1.1, f = p.P.low / v;
+      tl.fromTo(p.rows[i].low, { scaleX: 0, opacity: 1, transformOrigin: '0% 50%' }, { scaleX: 1, duration: d * f, ease: 'none' }, t);
+      tl.fromTo(p.rows[i].up, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: d * (1 - f) * 1.5, ease: 'power2.out' }, t + d * f);
+      tl.fromTo(p.rows[i].num, { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + d);
+    });
+    // the low cut-off: one straight line across every decade
+    const t = at(2) + 0.6 + pi * 0.35;
+    tl.fromTo(p.line, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 1.3, ease: 'power2.inOut' }, t);
+    tl.to(p.rows.map((r) => r.low), { opacity: 0.42, duration: 0.7, stagger: 0.12 }, t + 0.2);
+    tl.fromTo(p.lab, { opacity: 0 }, { opacity: 1, duration: 0.6 }, t);
+  });
+  HF.register('clay-grip-decades', tl);
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Long intervals, not short sprints</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/clay.css">
+<script src="../vendor/gsap.min.js"></script>
+<script src="../kit/lockup.js"></script>
+<style>.cl-say { line-height: 1.1; top: 240px; }</style>
+</head>
+<body>
+<div id="root" class="hf-root shape-tv" data-composition-id="clay-four-by-four" data-start="0" data-width="1920" data-height="1080" data-duration="29"><div class="cl">
+  <div class="cl-bg"></div>
+  <p class="cl-eb" id="eb">Fitness · VO₂ max</p>
+  <h2 class="cl-t" id="hl">Long intervals, not short sprints</h2>
+  <div id="says"></div>
+  <div id="track"></div>
+  <div class="cl-dot" id="dot"></div>
+  <p class="cl-foot" id="foot">Helgerud 2007; Mandsager 2018. From the Optimal Longevity Protocol, v1.0, §1.2. Educational, not medical advice.</p>
+</div></div>
+<script src="../kit/kit.js"></script>
+<script>
+  // Longevity Protocol §1.2, the words of hf-four-by-four. Four lanes, four intervals: each lane is 4 minutes hard, then about 4 easy.
+  const n = (t) => `<span class="nw">${t}</span>`;
+  const BEATS = [
+    [`${n('One 4×4')} interval session a week is the protocol’s template.`, 'Sufficient for non-athletes; two for the ambitious.'],
+    [`${n('4 minutes')} at the hardest pace you can hold for ${n('4 minutes')}.`, 'Not an all-out sprint.'],
+    [`Go easy for about ${n('4 minutes')}, until heart rate is back near ${n('100 bpm')}.`, 'Shortchange the recovery and you miss the adaptation.'],
+    [`In ${n('122,007')} patients, higher fitness meant lower mortality.`, 'No upper limit was observed (Mandsager 2018).'],
+    ['Discuss any new exercise program with a qualified clinician first.', ''],
+  ];
+  const T0 = 2.6, STEP = 5, at = (k) => T0 + STEP * k, $ = (id) => document.getElementById(id);
+  const TOP = 556, LANE = 98, X0 = 262, XM = 1026, X1 = 1920, H = 60;
+  const track = $('track'), add = (h) => { track.insertAdjacentHTML('beforeend', h); return track.lastElementChild; };
+  $('says').innerHTML = BEATS.map(([a, b]) => `<div class="say"><p class="cl-say">${a}</p>${b ? `<p class="cl-sub" style="top:474px">${b}</p>` : ''}</div>`).join('');
+  const lines = [0, 1, 2, 3, 4].map((i) => add(`<i class="paint" style="left:0;top:${TOP + i * LANE - 3}px;width:1920px;height:6px"></i>`));
+  const start = add(`<i class="paint" style="left:214px;top:${TOP}px;width:24px;height:${LANE * 4}px"></i>`);
+  const lanes = [0, 1, 2, 3].map((i) => {
+    const y = TOP + i * LANE, r = y + (LANE - H) / 2;
+    return {
+      num: add(`<p class="cl-n" style="left:120px;top:${y + 7}px;font-size:88px">${i + 1}</p>`),
+      hard: add(`<i class="paint" style="left:${X0}px;top:${r}px;width:${XM - X0 - 8}px;height:${H}px"></i>`),
+      easy: add(`<i class="paint" style="left:${XM}px;top:${r}px;width:${X1 - XM}px;height:${H}px"></i>`),
+      lh: add(`<p class="cl-l ink" style="left:${X0 + 26}px;top:${r + 13}px">Hard</p>`),
+      le: add(`<p class="cl-l ink" style="left:${XM + 26}px;top:${r + 13}px">Easy</p>`),
+      y: y + LANE / 2, foot: y + LANE,
+    };
+  });
+  const hr = [add(`<p class="cl-l ink" style="right:${1920 - XM + 34}px;top:${lanes[0].y - 17}px;font-weight:400">Heart rate near max</p>`),
+    add(`<p class="cl-l" style="right:120px;top:${lanes[0].y - 17}px;font-weight:400">Heart rate ~100 bpm</p>`)];
+
+  const tl = gsap.timeline({ paused: true }), says = document.querySelectorAll('.say'), dot = $('dot'), LOW = 0.34;
+  HF.rise(tl, $('eb'), 0.15); HF.reveal(tl, $('hl'), 0.3); HF.rise(tl, $('foot'), 1.2);
+  // the track is painted: lines run in, then the start line, then the lane numbers
+  lines.forEach((l, i) => tl.fromTo(l, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1.5, ease: 'power3.inOut' }, 0.3 + i * 0.1));
+  tl.fromTo(start, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.9, ease: 'power3.inOut' }, 1.2);
+  tl.fromTo(lanes.map((l) => l.num), { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.12 }, 1.7);
+  BEATS.forEach((_, k) => HF.beat(tl, says[k], at(k), k < 4 ? at(k + 1) - 0.45 : null));
+  // one session: hard, easy, four times over
+  lanes.forEach((l, i) => {
+    const t = at(0) + 0.5 + i * 0.55;
+    tl.fromTo(l.hard, { scaleX: 0, opacity: 1, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, t);
+    tl.fromTo(l.easy, { scaleX: 0, opacity: LOW, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, t + 0.55);
+    tl.fromTo(l.lh, { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + 0.35);
+    tl.fromTo(l.le, { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + 0.95);
+  });
+  const run = (lane, a, b, t, d, first) => {
+    if (first) { tl.set(dot, { x: a, y: lanes[lane].foot }, t); tl.fromTo(dot, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t); }
+    tl.fromTo(dot, { x: a }, { x: b, duration: d, ease: 'none', immediateRender: false }, t);
+  };
+  tl.set(dot, { opacity: 0, x: X0, y: lanes[0].foot }, 0);
+  const H_ = lanes.map((l) => l.hard), E_ = lanes.map((l) => l.easy), LE = lanes.map((l) => l.le), LH = lanes.map((l) => l.lh), rest = (list) => list.slice(1);
+  // the hard four minutes: lane one, the easy ground goes quiet
+  tl.to([...E_, ...LE], { opacity: 0.14, duration: 0.6 }, at(1));
+  tl.fromTo(hr[0], { opacity: 0 }, { opacity: 1, duration: 0.6 }, at(1) + 0.7); run(0, X0 + 6, XM - 4, at(1) + 0.4, 4.6, true);
+  // then easy
+  tl.to(E_, { opacity: 0.44, duration: 0.6 }, at(2)); tl.to(LE, { opacity: 1, duration: 0.6 }, at(2)); tl.to(H_, { opacity: 0.6, duration: 0.6 }, at(2)); tl.to(hr[0], { opacity: 0, duration: 0.4 }, at(2) - 0.3);
+  tl.fromTo(hr[1], { opacity: 0 }, { opacity: 1, duration: 0.6 }, at(2) + 0.7); run(0, XM - 4, 1500, at(2), 4.7);
+  // and again, and again: lanes two, three, four
+  tl.to(H_, { opacity: 1, duration: 0.6 }, at(3)); tl.to(E_, { opacity: LOW, duration: 0.6 }, at(3)); tl.to(hr[1], { opacity: 0, duration: 0.4 }, at(3) - 0.3); tl.to(dot, { opacity: 0, duration: 0.25 }, at(3) - 0.25);
+  [1, 2, 3].forEach((i) => { const t = at(3) + 0.3 + (i - 1) * 1.65; run(i, X0 + 6, 1890, t, 1.45, true); tl.to(dot, { opacity: 0, duration: 0.2 }, t + 1.35); });
+  HF.register('clay-four-by-four', tl);
+</script>
+</body>
+</html>
