@@ -71,9 +71,15 @@
   /* daylight (scripts/hf-daylight.mjs) */
   html.day .nt-in, html.day .nt-peak { font-weight: 600; font-size: 32px; letter-spacing: -.01em; text-transform: none; }
   html.day .nt-cap { font-size: 32px; }
-  html.day .nt-tgt { fill: var(--day-green); }
-  html.day .nt-end { font-style: normal; }
-  html.day .nt-end em { font-style: italic; }
+  html.day .nt-tgt { fill: var(--day-green); } html.day .nt-ref { fill: rgba(255, 255, 255, .72); } html.day .nt-ref-edge { stroke: none; }
+  
+  html.day .hf-root::before { content: ""; position: absolute; inset: 500px 0 0 0; background: #E6ECDF; }
+  html.day .nt-count { display: none; }
+  html.day .nt-st { font: 400 66px/1.1 var(--display); letter-spacing: -.038em; color: var(--day-ink, #10200D); }
+  html.day .nt-st .hf-num { font-weight: 400; color: inherit; }
+  html.day .nt-end { font-style: normal; } html.day .nt-end em { font-style: normal; color: inherit; }
+  html.day .nt-block { margin-top: 36px; } html.day .nt-slot { margin-top: 0; } html.day .nt-end { top: 0; }
+  html.day .nt-big b { font-family: var(--display); color: var(--day-deep); }
 </style>
 </head>
 <body>

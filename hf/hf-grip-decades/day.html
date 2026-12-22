@@ -52,12 +52,18 @@
 </style>
 <style>
   /* daylight (scripts/hf-daylight.mjs) */
-  html.day .shape-tv .gp-chart { left: 844px; width: 912px; }
+  html.day .hf-root::before { content: ""; position: absolute; inset: 0 0 0 800px; background: #E6ECDF; }
+  html.day .gp-count { display: none; }
+  html.day .gp-st { font: 400 66px/1.1 var(--display); letter-spacing: -.038em; color: var(--day-ink, #10200D); }
+  html.day .gp-st .hf-num { font-weight: 400; color: inherit; }
+  html.day .gp-end { font-style: normal; } html.day .gp-end em { font-style: normal; color: inherit; }
+  html.day .gp-pane { display: none; }
+  html.day .shape-tv .gp-chart { left: 872px; top: 120px; width: 960px; height: 880px; }
+  html.day .hf-h { width: 640px; } html.day .gp-block { margin-top: 56px; width: 600px; } html.day .gp-slot { margin-top: 0; }
+  html.day .gp-head { font-size: 40px; } html.day .gp-val { font-size: 44px; }
   html.day .gp-unit, html.day .gp-dec, html.day .gp-lowname, html.day .gp-lowval { font-size: 32px; }
   /* the 30 px source line stays in the text column, clear of the chart card */
-  html.day .shape-tv .hf-foot { width: 640px; text-wrap: pretty; }
-  html.day .gp-end { font-style: normal; }
-  html.day .gp-end em { font-style: italic; }
+  html.day .shape-tv .hf-foot { width: 600px; text-wrap: pretty; }
 </style>
 </head>
 <body>
@@ -149,7 +155,7 @@
         const x = x0 + i * (cw + cg), cx = x + cw / 2;
         decs.push(mk('text', { class: 'gp-dec', x: cx, y: base + G.decY, 'text-anchor': 'middle', opacity: 0 }, g, d));
         cols.push(mk('rect', { x, y: base, width: cw, height: 0, fill: '#2C4E25' }, g));
-        dims.push(mk('rect', { x, y: ly, width: cw, height: P.low * kpx, fill: 'rgba(255,255,255,.5)', opacity: 0 }, g));
+        dims.push(mk('rect', { x, y: ly, width: cw, height: P.low * kpx, fill: 'rgba(230,236,223,.5)', opacity: 0 }, g));
         const v = mk('text', { class: 'gp-val', x: cx, y: base - 12, 'text-anchor': 'middle', opacity: 0 }, g, '0');
         nums.push(v);
         vals.push(v);
