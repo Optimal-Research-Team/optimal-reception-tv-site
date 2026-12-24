@@ -12,15 +12,16 @@
 </head>
 <body>
 <div id="root" class="hf-root shape-tv" data-composition-id="clay-four-by-four" data-start="0" data-width="1920" data-height="1080" data-duration="29"><div class="cl">
-  <div class="cl-bg"></div>
+  <div class="cl-cam" id="cam"><div class="cl-bg"></div>
+    <div id="track"></div>
+    <div class="cl-dot" id="dot"></div></div>
   <p class="cl-eb" id="eb">Fitness · VO₂ max</p>
   <h2 class="cl-t" id="hl">Long intervals, not short sprints</h2>
   <div id="says"></div>
-  <div id="track"></div>
-  <div class="cl-dot" id="dot"></div>
   <p class="cl-foot" id="foot">Helgerud 2007; Mandsager 2018. From the Optimal Longevity Protocol, v1.0, §1.2. Educational, not medical advice.</p>
 </div></div>
 <script src="../kit/kit.js"></script>
+<script src="../kit/clay.js"></script>
 <script>
   // Longevity Protocol §1.2, the words of hf-four-by-four. Four lanes, four intervals: each lane is 4 minutes hard, then about 4 easy.
   const n = (t) => `<span class="nw">${t}</span>`;
@@ -57,7 +58,10 @@
   lines.forEach((l, i) => tl.fromTo(l, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1.5, ease: 'power3.inOut' }, 0.3 + i * 0.1));
   tl.fromTo(start, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.9, ease: 'power3.inOut' }, 1.2);
   tl.fromTo(lanes.map((l) => l.num), { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.12 }, 1.7);
-  BEATS.forEach((_, k) => HF.beat(tl, says[k], at(k), k < 4 ? at(k + 1) - 0.45 : null));
+  CL.roam(tl, $('cam'), 29, { x: 26, y: 6, s0: 1.03, s1: 1.07 });
+  BEATS.forEach((_, k) => CL.beat(tl, says[k], at(k), k < 4 ? at(k + 1) - 0.45 : null));
+  // the paint runs at its pace: fast through the hard minutes, slow through the easy ones
+  lanes.forEach((l, i) => { CL.flow(tl, l.hard, 620, 29, at(0) + 1.1 + i * 0.55); CL.flow(tl, l.easy, 130, 29, at(0) + 1.7 + i * 0.55); });
   // one session: hard, easy, four times over
   lanes.forEach((l, i) => {
     const t = at(0) + 0.5 + i * 0.55;
@@ -81,6 +85,9 @@
   // and again, and again: lanes two, three, four
   tl.to(H_, { opacity: 1, duration: 0.6 }, at(3)); tl.to(E_, { opacity: LOW, duration: 0.6 }, at(3)); tl.to(hr[1], { opacity: 0, duration: 0.4 }, at(3) - 0.3); tl.to(dot, { opacity: 0, duration: 0.25 }, at(3) - 0.25);
   [1, 2, 3].forEach((i) => { const t = at(3) + 0.3 + (i - 1) * 1.65; run(i, X0 + 6, 1890, t, 1.45, true); tl.to(dot, { opacity: 0, duration: 0.2 }, t + 1.35); });
+  // the close: all four at once, lane against lane
+  const more = lanes.map((l, i) => { const d = add('<div class="cl-dot"></div>'); tl.set(d, { opacity: 0, x: X0, y: l.y }, 0); return d; });
+  more.forEach((d, i) => { const t = at(4) + 0.5 + i * 0.16; tl.to(d, { opacity: 1, duration: 0.25 }, t); tl.to(d, { x: XM - 4, duration: 1.5, ease: 'none' }, t); tl.to(d, { x: 1840, duration: 3.6, ease: 'none' }, t + 1.5); });
   HF.register('clay-four-by-four', tl);
 </script>
 </body>

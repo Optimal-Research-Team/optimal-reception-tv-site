@@ -13,3 +13,7 @@
 .cl-dot { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #EDB940; box-shadow: 0 0 0 6px #1C3118; }
 .ink { color: #10200D; }
 .nw { white-space: nowrap; }
+/* motion (kit/clay.js) */
+.cw { display: inline-block; clip-path: inset(-.16em -.3em -.27em -.3em); } .cw > span { display: inline-block; will-change: transform; }
+.cl-cam { position: absolute; inset: 0; transform-origin: 42% 66%; will-change: transform; } .cl-cam > .cl-bg { inset: -60px; background-size: 2040px 1200px; }
+.cl-run { position: absolute; overflow: hidden; } .cl-flow { position: absolute; top: 0; left: 0; right: -1440px; height: 60px; background: url(streaks.webp) 0 0/1440px 60px repeat-x; will-change: transform; }   /* streaks, as the lane goes by */

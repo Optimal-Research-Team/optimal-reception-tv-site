@@ -11,14 +11,16 @@
 </head>
 <body>
 <div id="root" class="hf-root shape-tv" data-composition-id="clay-grip-decades" data-start="0" data-width="1920" data-height="1080" data-duration="27"><div class="cl">
-  <div class="cl-bg"></div>
+  <div class="cl-cam" id="cam"><div class="cl-bg"></div>
+    <div id="track"></div>
+    <div class="cl-dot" id="dot"></div></div>
   <p class="cl-eb" id="eb">Strength · Grip by decade</p>
   <h2 class="cl-t" id="hl">Grip targets, decade by decade</h2>
   <div id="says"></div>
-  <div id="track"></div>
   <p class="cl-foot" id="foot">Targets: about the 75th percentile for age and sex in British data (Dodds 2014). Low: EWGSOP2 cut-offs (Cruz-Jentoft 2019). From the Optimal Longevity Protocol, v1.0, §1.3. Educational, not medical advice.</p>
 </div></div>
 <script src="../kit/kit.js"></script>
+<script src="../kit/clay.js"></script>
 <script>
   // Longevity Protocol §1.3, every value as printed, the words of hf-grip-decades. One lane per decade; women and men on one kg scale.
   const DECADES = ['30s', '40s', '50s', '60s', '70s'];
@@ -46,7 +48,8 @@
   HF.rise(tl, $('eb'), 0.15); HF.reveal(tl, $('hl'), 0.3); HF.rise(tl, $('foot'), 1.2);
   lines.forEach((l, i) => tl.fromTo(l, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1.5, ease: 'power3.inOut' }, 0.3 + i * 0.09));
   tl.fromTo(decs, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.09 }, 1.5);
-  BEATS.forEach((_, k) => HF.beat(tl, says[k], at(k), k < 4 ? at(k + 1) - 0.45 : null));
+  CL.roam(tl, $('cam'), 27, { x: 24, y: 0, s0: 1.02, s1: 1.04 });
+  BEATS.forEach((_, k) => CL.beat(tl, says[k], at(k), k < 4 ? at(k + 1) - 0.45 : null));
   parts.forEach((p, pi) => {
     const t0 = at(pi) + 0.4;
     tl.fromTo(p.start, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 0.8, ease: 'power3.inOut' }, 1.3 + pi * 0.2);
@@ -56,7 +59,11 @@
       const t = t0 + i * 0.24, d = 1.1, f = p.P.low / v;
       tl.fromTo(p.rows[i].low, { scaleX: 0, opacity: 1, transformOrigin: '0% 50%' }, { scaleX: 1, duration: d * f, ease: 'none' }, t);
       tl.fromTo(p.rows[i].up, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: d * (1 - f) * 1.5, ease: 'power2.out' }, t + d * f);
-      tl.fromTo(p.rows[i].num, { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + d);
+      // the number rides the end of its stripe, counting, until it is the target
+      const num = p.rows[i].num, tell = () => { num.textContent = Math.max(0, Math.round(v + gsap.getProperty(num, 'x') / KG)); };
+      tl.fromTo(num, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t + d * f * (7 / p.P.low));
+      tl.fromTo(num, { x: -v * KG }, { x: (p.P.low - v) * KG, duration: d * f, ease: 'none', onUpdate: tell }, t);
+      tl.to(num, { x: 0, duration: d * (1 - f) * 1.5, ease: 'power2.out', onUpdate: tell }, t + d * f);
     });
     // the low cut-off: one straight line across every decade
     const t = at(2) + 0.6 + pi * 0.35;
@@ -64,6 +71,13 @@
     tl.to(p.rows.map((r) => r.low), { opacity: 0.42, duration: 0.7, stagger: 0.12 }, t + 0.2);
     tl.fromTo(p.lab, { opacity: 0 }, { opacity: 1, duration: 0.6 }, t);
   });
+  // a coat of paint runs down the decades each time the words turn to them
+  const wave = (rows, t) => tl.fromTo(rows, { scaleY: 1 }, { scaleY: 1.2, duration: 0.3, ease: 'power2.out', yoyo: true, repeat: 1, stagger: 0.13, immediateRender: false }, t);
+  const stripe = (p) => p.rows.map((r) => r.up); wave(stripe(parts[1]), at(2) - 1.4); wave(stripe(parts[0]), at(2) - 2.2);
+  // the targets: one dot goes from stripe to stripe, down the women's side, then the men's; the close does it again, quicker, back up
+  const dot = $('dot'), ends = parts.map((p) => p.P.target.map((v, i) => [p.P.x + v * KG + 32, TOP + i * LANE + LANE / 2]));
+  const trace = (list, t, gap) => { tl.set(dot, { x: list[0][0], y: list[0][1] }, t); tl.to(dot, { opacity: 1, duration: 0.2 }, t); list.slice(1).forEach(([x, y], i) => tl.to(dot, { x, y, duration: gap * 0.7, ease: 'power2.inOut' }, t + 0.25 + i * gap)); tl.to(dot, { opacity: 0, duration: 0.25 }, t + 0.35 + (list.length - 1) * gap); };
+  tl.set(dot, { opacity: 0 }, 0); trace(ends[0], at(3) + 0.5, 0.42); trace(ends[1], at(3) + 2.5, 0.42); trace([...ends[0]].reverse(), at(4) + 1.2, 0.36); trace([...ends[1]].reverse(), at(4) + 3, 0.36);
   HF.register('clay-grip-decades', tl);
 </script>
 </body>
