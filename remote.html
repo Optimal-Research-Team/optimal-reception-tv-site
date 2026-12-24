@@ -4,103 +4,112 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFCF7">
-  <title>Optimal · TV remote</title>
+  <meta name="theme-color" content="#D3DBC8">
+  <title>Optimal · TV controller</title>
   <link rel="icon" href="media/favicon.png">
-  <script type="module" crossorigin src="./assets/remote-BmR0BseF.js"></script>
+  <script type="module" crossorigin src="./assets/remote-dOoa94Jh.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/optimal-logo-BEcy5AzM.js">
-  <link rel="modulepreload" crossorigin href="./assets/types-CC1cQhHV.js">
-  <link rel="modulepreload" crossorigin href="./assets/typo-CVITelJK.js">
-  <link rel="modulepreload" crossorigin href="./assets/opentv-QtG4Ihod.js">
+  <link rel="modulepreload" crossorigin href="./assets/typo-BII735tD.js">
   <link rel="stylesheet" crossorigin href="./assets/optimal-logo-CWjZz7vM.css">
-  <link rel="stylesheet" crossorigin href="./assets/remote-C5k3gF6Z.css">
+  <link rel="stylesheet" crossorigin href="./assets/remote-CMg_q-pd.css">
 </head>
-<body>
-  <main class="r">
-    <header class="r-top">
+<body data-mode="wait">
+  <!-- Left: the TV, on its wall, and the controls that act on it. -->
+  <aside class="wall">
+    <header class="bar">
       <optimal-logo variant="inline" theme="light" play="manual"></optimal-logo>
-      <span class="r-where"><b><span id="roomName">Reception</span> TV</b><small id="hours"></small></span>
-      <span class="status" id="status" data-s="wait" role="status"><i></i><b>Looking for the TV…</b></span>
+      <button class="room-btn" id="bRoom" type="button" popovertarget="menu"><span id="roomName">Reception</span> TV<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10l4-3.8"/></svg></button>
     </header>
 
-    <div class="r-main">
-      <div class="r-side">
-        <div class="notice" id="connect" hidden>
-          <p id="connectNote">Opens the TV picture on the waiting-room screen. Then click it once for full screen.</p>
-          <button class="pill primary" id="bOpenTv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Open the TV screen</span></button>
-        </div>
-        <div class="notice" id="airCard" hidden>
-          <p id="airText">&nbsp;</p>
-          <button class="pill primary" id="bAir" type="button"><span>Play anyway</span></button>
-        </div>
-
-        <section class="now" aria-labelledby="nowLbl">
-          <p class="over" id="nowLbl">On the TV now</p>
-          <div class="now-photo">
-            <img id="nowThumb" alt="">
-            <div class="now-glass mkg"><p class="now-topic" id="nowTopic">&nbsp;</p><h1 id="nowTitle">&nbsp;</h1></div>
-          </div>
-          <div class="now-prog"><div class="rule"><i id="nowBar"></i></div><p class="time"><span id="nowT">0:00</span><span id="nowLen">0:00</span></p></div>
-          <div class="transport">
-            <button class="pill primary" id="bPause" type="button"><svg viewBox="0 0 24 24" id="icoPause" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span></button>
-            <button class="pill" id="bSkip" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.6v12.8a.7.7 0 0 0 1.07.6l9.6-6.4a.7.7 0 0 0 0-1.2L6.07 5a.7.7 0 0 0-1.07.6Z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg><span>Skip</span></button>
-            <button class="pill" id="bCalm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9c3-2.6 6-2.6 9 0s6 2.6 9 0M3 15c3-2.6 6-2.6 9 0s6 2.6 9 0"/></svg><span>Calm</span></button>
-          </div>
-          <p class="hint">Calm keeps the TV on quiet footage only, for a hard conversation at the desk.<span class="keys"> Keys: Space pauses, → skips, C for calm.</span></p>
-          <div class="note-live" id="noteLive" hidden><i></i><p><b>Desk note on the TV</b><span id="noteLiveText"></span></p><button type="button" class="pill small" id="bNoteLiveClear">Clear</button></div>
-        </section>
-
-        <section class="next" aria-labelledby="nextLbl"><p class="over" id="nextLbl">Up next</p><ol id="next"></ol></section>
-
-        <section class="room" aria-labelledby="roomLbl">
-          <p class="over" id="roomLbl">This TV is in</p>
-          <div class="seg" id="roomRow" role="radiogroup" aria-labelledby="roomLbl"></div>
-          <p class="hint" id="roomLine">&nbsp;</p>
-        </section>
-
-        <section class="note" aria-labelledby="noteLbl">
-          <p class="over" id="noteLbl">Desk note</p>
-          <p class="hint">Shows along the bottom of the TV, then goes by itself. Never names a patient.</p>
-          <div class="presets" id="presets">
-            <button type="button" data-note="We’re running about 10 minutes behind. Thanks for your patience."><b>Running late</b><span>We’re running about 10 minutes behind. Thanks for your patience.</span></button>
-            <button type="button" data-note="Please check in at the front desk when you arrive."><b>Check in</b><span>Please check in at the front desk when you arrive.</span></button>
-            <button type="button" data-note="Your Nurse Practitioner will be with you shortly."><b>With you shortly</b><span>Your Nurse Practitioner will be with you shortly.</span></button>
-          </div>
-          <label class="field"><span class="sr">Your own note</span><textarea id="noteText" rows="2" maxlength="90" placeholder="Or type your own…">We’re running about 10 minutes behind. Thanks for your patience.</textarea><small id="npCount"></small></label>
-          <div class="row">
-            <button class="pill primary" type="button" id="bNote20">Show for 20 s</button>
-            <button class="pill" type="button" id="bNote60">Show for 1 min</button>
-            <button class="pill quiet" type="button" id="bNoteClear">Clear</button>
-          </div>
-        </section>
-      </div>
-
-      <div class="r-lib">
-        <section class="lib" aria-labelledby="libH">
-          <div class="lib-h">
-            <h2 id="libH">Play now</h2>
-            <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="q" placeholder="Find a slide" aria-label="Find a slide" autocomplete="off"></label>
-          </div>
-          <p class="hint" id="libLine">Tap a slide to put it on the TV straight away. The TV carries on from there.</p>
-          <div id="lib"></div>
-        </section>
-
-        <details class="more" id="peterBox">
-          <summary>For Peter <span id="pendCount"></span></summary>
-          <p class="hint">Slides air only after Peter approves them. Each one lists what to check first.</p>
-          <div class="pin"><label for="pin">Peter’s PIN</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"></div>
-          <p class="warn" id="pinNote" hidden></p>
-          <ul class="approvals" id="approvals"></ul>
-        </details>
-        <details class="more">
-          <summary>What aired</summary>
-          <p class="hint" id="logLbl">Newest first. The clinic server keeps the full log for the analytics dashboard.</p>
-          <ol class="log" id="log"></ol>
-        </details>
+    <div class="tv" id="tv">
+      <div class="screen">
+        <img id="picA" alt=""><img id="picB" alt="">
+        <div class="s-note" id="sNote" aria-hidden="true"><small>A note from the desk</small><span></span></div>
+        <div class="s-off" aria-hidden="true"><img src="media/art/closed-bay-night.jpg" alt=""><optimal-logo variant="inline" theme="dark" play="manual"></optimal-logo><p id="sOff"></p></div>
+        <div class="s-bar"><i id="nowBar"></i></div>
       </div>
     </div>
 
-    <footer class="r-foot"><img class="meadow" src="media/membership/meadow-engraved-1400.webp" alt=""><p>Optimal Health · Barrie. This page controls the reception TV over the clinic network only.</p></footer>
+    <div class="onair">
+      <p class="status" id="status" role="status"><i></i><b>Looking for the TV</b><span id="nowLeft"></span></p>
+      <h1 id="nowTitle">&nbsp;</h1>
+    </div>
+
+    <div class="air" id="airCard" hidden><button class="big" id="bAir" type="button">Play anyway</button></div>
+
+    <div class="transport" id="transport">
+      <button id="bBack" type="button" title="Back (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.1v11.8a.8.8 0 0 1-1.24.67l-8.7-5.9a.8.8 0 0 1 0-1.33l8.7-5.9A.8.8 0 0 1 19 6.1Z"/><rect x="4.6" y="5.2" width="2.6" height="13.6" rx="1.1"/></svg><span>Back</span></button>
+      <button id="bPause" type="button" title="Pause (space)"><svg viewBox="0 0 24 24" id="icoPause" aria-hidden="true"></svg><span>Pause</span></button>
+      <button id="bSkip" type="button" title="Skip (→)"><span>Skip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.1v11.8a.8.8 0 0 0 1.24.67l8.7-5.9a.8.8 0 0 0 0-1.33l-8.7-5.9A.8.8 0 0 0 5 6.1Z"/><rect x="16.8" y="5.2" width="2.6" height="13.6" rx="1.1"/></svg></button>
+    </div>
+
+    <div class="quiet" id="quiet">
+      <button class="quiet-t" id="bCalm" type="button" role="switch" aria-checked="false" title="Quiet (Q)"><span class="q-w"><b>Quiet the room</b><small id="calmLine">Only calm scenes, for 15 minutes</small></span><i aria-hidden="true"></i></button>
+      <button class="q-more" id="bCalmMore" type="button" hidden>Add 15 min</button>
+    </div>
+
+    <section class="next" id="nextBox" aria-labelledby="nextLbl"><h2 id="nextLbl">Up next</h2><ol id="next"></ol></section>
+  </aside>
+
+  <!-- Right: what the desk can do. -->
+  <main class="desk" id="desk">
+    <section class="notes" aria-labelledby="noteH">
+      <div class="h"><h2 id="noteH">Put up a note</h2>
+        <div class="stay" role="radiogroup" aria-label="How long a note stays up" id="stay"><span>Stays up</span><button type="button" role="radio" data-s="20">20 s</button><button type="button" role="radio" data-s="60">1 min</button><button type="button" role="radio" data-s="300">5 min</button></div></div>
+      <div class="cards" id="presets"></div>
+      <form class="write" id="write" hidden>
+        <label for="noteText">A note from the desk</label>
+        <textarea id="noteText" rows="2" maxlength="90" placeholder="Keep it short, and leave names out"></textarea>
+        <div class="write-b"><span id="npCount"></span><button type="button" class="plain" id="bNoteCancel">Cancel</button><button type="submit" class="big" id="bNoteGo">Put it up</button></div>
+      </form>
+    </section>
+
+    <section class="lib" aria-labelledby="libH">
+      <div class="h"><h2 id="libH">Show a slide</h2>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="q" placeholder="Search" aria-label="Search the slides" autocomplete="off" enterkeyhint="search"></label></div>
+      <nav class="tabs" id="tabs" aria-label="Slides by topic"></nav>
+      <div class="shelves" id="lib"></div>
+    </section>
   </main>
+
+  <!-- No TV yet: pick the room, start it. The controls take this page's place as soon as the TV answers. -->
+  <main class="start" id="startBox" hidden>
+    <h1 id="startH">Start the TV</h1>
+    <fieldset class="rooms" id="roomPick"><legend>Which room is it in?</legend></fieldset>
+    <button class="big" id="start" type="button">Start the TV</button>
+    <p class="blocked" id="blocked" hidden>Chrome blocked the TV window. Click the blocked pop-up icon at the end of the address bar, choose <b>Always allow</b>, then start the TV again.</p>
+    <ol>
+      <li>If Chrome asks to manage windows on your displays, choose <b>Allow</b>.</li>
+      <li>Click the picture on the TV once, so it fills the screen.</li>
+      <li>Keep this window open. It controls the TV.</li>
+    </ol>
+  </main>
+
+  <!-- Phone: the TV stays in reach once its picture has scrolled away. -->
+  <div class="mini" id="mini" inert><img id="miniPic" alt=""><p><b id="miniName"></b><span id="miniLine"></span></p>
+    <button type="button" id="mPause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><button type="button" id="mSkip" aria-label="Skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.1v11.8a.8.8 0 0 0 1.24.67l8.7-5.9a.8.8 0 0 0 0-1.33l-8.7-5.9A.8.8 0 0 0 5 6.1Z"/><rect x="16.8" y="5.2" width="2.6" height="13.6" rx="1.1"/></svg></button></div>
+
+  <div class="menu" id="menu" popover>
+    <p class="m-h" id="roomLbl">This TV is in</p>
+    <div id="roomRow" role="radiogroup" aria-labelledby="roomLbl"></div>
+    <hr>
+    <button type="button" id="bLog">What aired</button>
+    <button type="button" id="bApprovals" hidden>Approvals<span id="pendCount"></span></button>
+    <button type="button" id="bOpenTv">Open the TV window again</button>
+    <a href="preview.html" target="_blank" rel="noopener">Preview every slide</a>
+    <p class="m-f" id="hours"></p>
+  </div>
+
+  <!-- Touch: a tapped slide opens large, with its two choices. -->
+  <dialog class="sheet" id="pick" aria-labelledby="pickName"><img id="pickPic" alt=""><h2 id="pickName"></h2><p id="pickLen"></p><div><button type="button" class="big" id="pickNow">Show now</button><button type="button" class="soft" id="pickNext">Play next</button></div></dialog>
+
+  <dialog class="side" id="logBox" aria-labelledby="logH"><header><h2 id="logH">What aired</h2><button type="button" class="plain" data-close>Close</button></header><ol class="log" id="log"></ol></dialog>
+
+  <dialog class="side" id="peterBox" aria-labelledby="apH"><header><h2 id="apH">Approvals</h2><button type="button" class="plain" data-close>Close</button></header>
+    <div class="pin"><label for="pin">Peter’s PIN</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"></div>
+    <p class="warn" id="pinNote" hidden></p>
+    <ul class="approvals" id="approvals"></ul></dialog>
+
+  <div class="toast" id="toast" role="status"><p></p><button type="button">Undo</button></div>
 </body>
 </html>
